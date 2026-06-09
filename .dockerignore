@@ -1,0 +1,34 @@
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Rust
+target/
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output
+output/
+
+# Documentation
+docs/
+
+# Docker
+.dockerignore
+Dockerfile
+docker-compose.yml
+
+# Other
+*.md
+*.log
+*.tmp

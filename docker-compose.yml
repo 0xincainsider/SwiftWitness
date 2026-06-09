@@ -1,0 +1,43 @@
+services:
+  reconshot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Use BuildKit for faster builds
+      cache_from:
+        - type=registry,ref=reconshot:cache
+    image: reconshot:latest
+    container_name: reconshot
+    # Mount input and output directories
+    volumes:
+      # Input URLs file (mount your file here)
+      - ./urls.txt:/data/urls.txt:ro
+      # Output directory
+      - ./output:/data/output
+    # Resource limits for stability
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: "4G"
+        reservations:
+          cpus: "1"
+          memory: "1G"
+    # Security: no extra capabilities needed
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Example: ReconShot with 10 parallel workers and HTML report
+    command:
+      - urls.txt
+      - --output
+      - /data/output
+      - --threads
+      - "10"
+      - --timeout
+      - "30"
+      - --html-report
+      - --csv
+      - --format
+      - png
