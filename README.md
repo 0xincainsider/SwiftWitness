@@ -1,4 +1,5 @@
-# ReconShot 📸
+
+![Alt text](bannerandlogo.png)
 
 > **A professional CLI tool for concurrent headless browser screenshots and navigable HTML report generation.**
 
