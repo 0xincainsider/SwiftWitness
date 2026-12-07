@@ -3,7 +3,7 @@
 
 > **A professional CLI tool for concurrent headless browser screenshots and navigable HTML report generation.**
 
-ReconShot takes a list of subdomains or URLs, visits each one concurrently via a headless Chromium browser, captures full-page screenshots, and generates a modern, fully offline HTML gallery report. Built for security researchers, penetration testers, and anyone who needs to visually inspect hundreds or thousands of web endpoints.
+SwiftWitness takes a list of subdomains or URLs, visits each one concurrently via a headless Chromium browser, captures full-page screenshots, and generates a modern, fully offline HTML gallery report. Built for security researchers, penetration testers, and anyone who needs to visually inspect hundreds or thousands of web endpoints.
 
 ---
 
@@ -30,18 +30,18 @@ ReconShot takes a list of subdomains or URLs, visits each one concurrently via a
 ```bash
 # Prerequisites: Rust toolchain and Chromium/Chrome
 
-git clone https://github.com/yourusername/reconshot.git
-cd reconshot
+git clone https://github.com/0xincainsider/swiftwitness.git
+cd swiftwitness
 cargo build --release
 
-# The binary will be at ./target/release/reconshot
+# The binary will be at ./target/release/swiftwitness
 ```
 
 ### Using Docker
 
 ```bash
 # Build the Docker image
-docker build -t reconshot .
+docker build -t swiftwitness .
 
 # Or use docker-compose
 docker-compose up
@@ -55,28 +55,28 @@ docker-compose up
 
 ```bash
 # Simple: take screenshots of URLs listed in urls.txt
-./target/release/reconshot urls.txt
+./target/release/swiftwitness urls.txt
 
 # With custom output directory
-./target/release/reconshot urls.txt -o screenshots/
+./target/release/swiftwitness urls.txt -o screenshots/
 
 # With 10 concurrent workers (short flag: -j)
-./target/release/reconshot urls.txt --threads 10
+./target/release/swiftwitness urls.txt --threads 10
 
 # With 15-second timeout per URL
-./target/release/reconshot urls.txt -T 15
+./target/release/swiftwitness urls.txt -T 15
 
 # Generate HTML report
-./target/release/reconshot urls.txt --html-report
+./target/release/swiftwitness urls.txt --html-report
 
 # Export CSV
-./target/release/reconshot urls.txt --csv
+./target/release/swiftwitness urls.txt --csv
 
 # Quick start — full example (HTML report + CSV)
-./target/release/reconshot urls.txt --html-report --csv
+./target/release/swiftwitness urls.txt --html-report --csv
 
 # Full options
-./target/release/reconshot urls.txt \
+./target/release/swiftwitness urls.txt \
     -o ./recon_output \
     --threads 10 \
     -T 30 \
@@ -107,13 +107,13 @@ URLs without a scheme are automatically prefixed with `https://` (with `http://`
 
 ```bash
 # Build the Docker image (requires Docker installed)
-docker build -t reconshot .
+docker build -t swiftwitness .
 
 # Run with mounted input file
 docker run --rm \
     -v $(pwd)/urls.txt:/data/urls.txt:ro \
     -v $(pwd)/output:/data/output \
-    reconshot urls.txt --threads 10 --html-report
+    swiftwitness urls.txt --threads 10 --html-report
 
 # Or use docker-compose
 docker-compose up
@@ -172,7 +172,7 @@ Contains all captured data including:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                    ReconShot CLI                         │
+│                    SwiftWitness CLI                         │
 ├─────────────────────────────────────────────────────────┤
 │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────┐ │
 │  │  CLI     │  │  Config  │  │  Input   │  │ Output │ │
@@ -222,7 +222,7 @@ For best performance with large URL lists:
 ```bash
 # 1. Clone and build the project
 git clone <your-repo-url>
-cd reconshot
+cd swiftwitness
 cargo build --release
 
 # 2. Create a file with URLs to capture
@@ -231,7 +231,7 @@ echo "https://github.com" >> urls.txt
 echo "https://wikipedia.org" >> urls.txt
 
 # 3. Run the capture (equivalent: cargo run --release -- urls.txt --html-report)
-./target/release/reconshot urls.txt --html-report --threads 3
+./target/release/swiftwitness urls.txt --html-report --threads 3
 
 # 4. Open the report at: output/report.html
 ```
